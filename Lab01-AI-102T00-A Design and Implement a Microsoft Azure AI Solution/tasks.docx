@@ -1,0 +1,17 @@
+Windows credentials:
+Use these credentials to sign into Windows:
+
+User name: Admin
+Password: Pa55w.rd
+Azure credentials
+Use these credentials to sign into Azure:
+
+Email address: User1-59559986@LODSPRODMSLEARNMCA.onmicrosoft.com
+Temporary Access Pass (TAP): 7gba3&&=
+Azure resources
+Use these names when creating resources in Azure
+
+Resource group: ResourceGroup1
+Azure AI Foundry Project: project59559986
+Azure AI Foundry resource: A valid name for your Azure AI Foundry resource
+
