@@ -15,3 +15,48 @@ Resource group: ResourceGroup1
 Azure AI Foundry Project: project59562489
 Azure AI Project Hub: hub59562489
 
+rm -r mslearn-ai-foundry -f
+git clone https://github.com/microsoftlearning/mslearn-ai-studio mslearn-ai-foundry
+
+cd mslearn-ai-foundry/labfiles/chat-app/python
+ls -a -l
+
+python -m venv labenv
+./labenv/bin/Activate.ps1
+pip install -r requirements.txt azure-identity azure-ai-projects openai
+
+
+https://project59562489-resource.services.ai.azure.com/api/projects/project59559986
+gpt-40 (version:2024-11-20)
+AcWA2LgkCr530hB3PCyZysHCbIC
+
+# Add references
+from azure.identity import DefaultAzureCredential
+from azure.ai.projects import AIProjectClient
+from openai import AzureOpenAI
+
+# Initialize the project client
+project_client = AIProjectClient(            
+        credential=DefaultAzureCredential(
+            exclude_environment_credential=True,
+            exclude_managed_identity_credential=True
+        ),
+        endpoint=project_endpoint,
+    )
+
+    # Get a chat client
+openai_client = project_client.get_openai_client(api_version="2024-10-21")
+
+# Initialize prompt with system message
+prompt = [
+        {"role": "system", "content": "You are a helpful AI assistant that answers questions."}
+    ]
+
+    # Get a chat completion
+prompt.append({"role": "user", "content": input_text})
+response = openai_client.chat.completions.create(
+        model=model_deployment,
+        messages=prompt)
+completion = response.choices[0].message.content
+print(completion)
+prompt.append({"role": "assistant", "content": completion})
